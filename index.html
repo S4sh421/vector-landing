@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VECTOR Gestión & Control</title>
+  <meta
+    name="description"
+    content="Sistema de diagnóstico y control operativo para empresas que necesitan resultados reales, no reportes decorativos."
+  />
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --panel: #13131a;
+      --panel-2: #191922;
+      --text: #f5f7fb;
+      --muted: #a9afbd;
+      --line: rgba(255,255,255,0.08);
+      --red: #e11d48;
+      --red-2: #fb7185;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(225,29,72,0.18), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(251,113,133,0.12), transparent 25%),
+        linear-gradient(180deg, #09090c 0%, #0b0b0f 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10,10,14,0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(225,29,72,0.22), rgba(225,29,72,0.06));
+      border: 1px solid rgba(251,113,133,0.24);
+      box-shadow: inset 0 0 22px rgba(225,29,72,0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name strong { font-size: 1rem; }
+    .brand-name span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), #be123c);
+      color: var(--white);
+      box-shadow: 0 14px 40px rgba(225,29,72,0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.03);
+      border-color: var(--line);
+      color: var(--white);
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .hero { padding: 72px 0 40px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(225,29,72,0.08);
+      border: 1px solid rgba(251,113,133,0.14);
+      color: #ffd2db;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 12ch;
+    }
+
+    .accent { color: var(--red-2); }
+
+    .hero-copy {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 22px 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      color: #d5d9e2;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hero-card,
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.7rem;
+      margin-top: 8px;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      background: linear-gradient(180deg, rgba(225,29,72,0.14), rgba(225,29,72,0.06));
+      border: 1px solid rgba(251,113,133,0.18);
+      color: #ffe2e7;
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    section { padding: 36px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid-2, .grid-3, .grid-4, .vector-row {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .vector-row { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p, .card li { color: var(--muted); }
+
+    .vector-pill {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      padding: 16px 12px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .offer-box {
+      border: 1px solid rgba(251,113,133,0.18);
+      background: linear-gradient(180deg, rgba(225,29,72,0.12), rgba(225,29,72,0.03));
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      margin: 10px 0 4px;
+    }
+
+    .contact-direct {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .contact-item a {
+      color: #ffd2db;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .footer {
+      padding: 30px 0 60px;
+      color: var(--muted);
+    }
+
+    .footer-box {
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .vector-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .vector-row,
+      .mock-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 42px; }
+      h1 { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="VECTOR Gestión & Control">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 8L56 52H45L32 29L19 52H8L32 8Z" fill="#FB7185"/>
+            <path d="M32 20L43 40H36.5L32 32.5L27.5 40H21L32 20Z" fill="#0B0B0F"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          <strong>VECTOR</strong>
+          <span>Gestión &amp; Control</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#problema">Problema</a>
+        <a href="#metodo">Cómo funciona</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a
+        href="https://wa.me/5491173932236?text=Hola,%20quiero%20diagnosticar%20mi%20operaci%C3%B3n%20con%20VECTOR."
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Diagnosticar mi operación ahora
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Sistema de diagnóstico operativo</div>
+          <h1>Ordenamos lo que está desordenado. <span class="accent">Detectamos</span> lo que estás perdiendo.</h1>
+          <p class="hero-copy">
+            VECTOR es un sistema de diagnóstico y control operativo que identifica en 72 horas dónde se pierden recursos, tiempo y oportunidades en tu empresa.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://wa.me/5491173932236?text=Hola,%20quiero%20diagnosticar%20mi%20operaci%C3%B3n%20con%20VECTOR."
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Diagnosticar mi operación ahora
+            </a>
+            <a href="#contacto" class="btn btn-secondary">Ver contacto directo</a>
+          </div>
+          <div class="hero-note">Si no podés explicar con claridad dónde estás perdiendo control hoy, ya lo estás perdiendo.</div>
+        </div>
+
+        <div class="hero-card">
+          <div class="mock-grid">
+            <div class="mini-card">
+              <div class="mini-label">Ejecución real</div>
+              <strong>72%</strong>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Dependencia</div>
+              <strong>46%</strong>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Control operativo</div>
+              <strong>38%</strong>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Riesgo</div>
+              <strong>Alto</strong>
+            </div>
+          </div>
+          <div class="alert-box">
+            <strong>Alertas críticas detectadas</strong>
+            <p style="margin:10px 0 0;">
+              Operación depende de 1 persona clave · Sin métricas de cierre mensual · Reuniones sin accionables definidos
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problema">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tu empresa crece, pero el caos también</h2>
+          <p>La mayoría de los líderes trabajan más horas que nunca, pero no pueden decir con claridad dónde se van los recursos.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Actividad sin resultado</h3>
+            <p>Todo el equipo está ocupado, pero los indicadores no mejoran. La actividad se confunde con productividad.</p>
+          </article>
+          <article class="card">
+            <h3>Dependencias ocultas</h3>
+            <p>Si alguien falta un día, todo se frena. La operación depende de personas, no de sistemas.</p>
+          </article>
+          <article class="card">
+            <h3>Falso control</h3>
+            <p>Hay reportes y planillas, pero nadie sabe en tiempo real qué está fallando ni dónde está la pérdida real.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodo">
+      <div class="container">
+        <div class="section-head">
+          <h2>El método VECTOR</h2>
+          <p>Seis dimensiones para exponer fallas estructurales, dependencia crítica y desorden operativo.</p>
+        </div>
+
+        <div class="vector-row" style="margin-bottom: 18px;">
+          <div class="vector-pill">Visión</div>
+          <div class="vector-pill">Evaluación</div>
+          <div class="vector-pill">Corte</div>
+          <div class="vector-pill">Transformación</div>
+          <div class="vector-pill">Orden</div>
+          <div class="vector-pill">Resultado</div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <h3>01 · Entrevista de diagnóstico</h3>
+            <p>Sesión con los líderes clave para mapear el estado real de la operación.</p>
+          </article>
+          <article class="card">
+            <h3>02 · Análisis VECTOR</h3>
+            <p>Evaluación de las 6 dimensiones con foco en brechas, pérdidas y dependencia.</p>
+          </article>
+          <article class="card">
+            <h3>03 · Informe ejecutivo</h3>
+            <p>Hallazgos críticos, prioridades y un plan de acción orientado a control real.</p>
+          </article>
+          <article class="card">
+            <h3>04 · Sesión de resultados</h3>
+            <p>Presentación de resultados y definición del tipo de intervención necesario.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnostico">
+      <div class="container">
+        <div class="card offer-box">
+          <div class="section-head" style="margin-bottom: 0;">
+            <h2>Diagnóstico VECTOR Express</h2>
+            <p>Diagnóstico operativo en 72 horas para abrir una conversación comercial seria y detectar lo que hoy no está bajo control.</p>
+          </div>
+
+          <div class="grid-2" style="margin-top: 22px;">
+            <div class="card">
+              <h3>Incluye</h3>
+              <p>• Entrevista diagnóstica</p>
+              <p>• Análisis de las 6 dimensiones</p>
+              <p>• Identificación de fallas críticas</p>
+              <p>• Detección de dependencia peligrosa</p>
+              <p>• Exposición de falso control</p>
+              <p>• Orientación inicial sobre el tipo de intervención necesaria</p>
+            </div>
+
+            <div class="card">
+              <h3>Valor percibido</h3>
+              <div class="price">$150.000</div>
+              <p style="margin: 0 0 12px;"><strong style="color:#fff;">Sin costo en esta etapa</strong></p>
+              <p>Este diagnóstico no incluye implementación. La solución requiere trabajo sobre el sistema.</p>
+              <p><strong style="color:#ffd2db;">Cupos limitados por semana.</strong> Solo trabajamos con un número reducido de empresas para garantizar profundidad en el diagnóstico.</p>
+              <div style="margin-top: 16px;">
+                <a
+                  href="https://wa.me/5491173932236?text=Hola,%20quiero%20consultar%20por%20el%20diagn%C3%B3stico%20inicial%20de%20VECTOR."
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Hablar por WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contacto directo</h2>
+          <p>Respondemos consultas iniciales para evaluar si el problema requiere diagnóstico, intervención o implementación.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>¿Qué pasa después?</h3>
+            <p>1. Te contactamos por WhatsApp</p>
+            <p>2. Validamos si tu caso aplica</p>
+            <p>3. Coordinamos entrevista</p>
+            <p>4. Recibís diagnóstico operativo en 72h</p>
+          </div>
+
+          <div class="card">
+            <h3>Canales directos</h3>
+            <div class="contact-direct">
+              <div class="contact-item">
+                <strong>WhatsApp</strong>
+                <a
+                  href="https://wa.me/5491173932236?text=Hola,%20quiero%20diagnosticar%20mi%20operaci%C3%B3n%20con%20VECTOR."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  +54 9 11 7393 2236
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:vector.gestionycontrol@gmail.com">
+                  vector.gestionycontrol@gmail.com
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <strong>Acción recomendada</strong>
+                <a
+                  href="https://wa.me/5491173932236?text=Hola,%20quiero%20diagnosticar%20mi%20operaci%C3%B3n%20con%20VECTOR."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Diagnosticar mi operación ahora
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-box">
+      <div>
+        <strong style="color: var(--white);">VECTOR Gestión &amp; Control</strong><br />
+        Sistema de diagnóstico y control operativo empresarial
+      </div>
+      <div>
+        WhatsApp: +54 9 11 7393 2236 |
+        <a href="mailto:vector.gestionycontrol@gmail.com">vector.gestionycontrol@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
